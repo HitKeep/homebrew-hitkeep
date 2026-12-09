@@ -230,6 +230,7 @@ else:
                     copied.size = len(data)
                     tar.addfile(copied, io.BytesIO(data))
             candidate_manifest['artifacts'][0]['sha256'] = hashlib.sha256((fixtures / 'source.tar.gz').read_bytes()).hexdigest()
+        if case == 'missing-legacy-assistant': del candidate_manifest['checks']['assistant-package']
         if case == 'extra-check': candidate_manifest['checks']['unrecognized'] = 'success'
         if case == 'missing-check': del candidate_manifest['checks']['source-archive']
         if case == 'failed-check': candidate_manifest['checks']['native'] = 'failure'
@@ -275,7 +276,7 @@ else:
     for case in ('malformed', 'malformed-invalid', 'network', 'auth', 'curl-failure', 'moved-tag', 'wrong-signer', 'wrong-attempt',
                  'digest-conflict', 'tampered', 'private', 'draft', 'prerelease', 'unauthorized-event', 'unauthorized-ref', 'unauthorized-repository',
                  'wrong-run', 'wrong-workflow', 'wrong-event', 'wrong-workflow-sha', 'failed-producer', 'wrong-run-attempt',
-                 'extra-check', 'missing-check', 'failed-check', 'wrong-schema', 'wrong-artifact-type', 'duplicate-artifact', 'wrong-source-sha',
+                 'extra-check', 'missing-check', 'missing-legacy-assistant', 'failed-check', 'wrong-schema', 'wrong-artifact-type', 'duplicate-artifact', 'wrong-source-sha',
                  'traversal', 'extra-member', 'symlink', 'wrong-source', 'missing-source', 'wrong-version', 'duplicate-member', 'malformed-archive', 'wrong-git-pax', 'changed-embed-source', 'extra-go-source'):
         run(case)
     for case in ('protected', 'rules', 'race', 'tooling-drift'):

@@ -57,7 +57,12 @@ manifest_id="$(jq -er '[.assets[] | select(.name == "release-candidate.json")] |
 gh api "repos/$source_repo/releases/assets/$manifest_id" -H 'Accept: application/octet-stream' > "$tmp/release-candidate.json"
 manifest="$tmp/release-candidate.json"
 jq -e --arg tag "$tag" '
-  .checks == {native:"success", archives:"success", tracker:"success", chart:"success", docker:"success", compose:"success", helm:"success", docs:"success", "assistant-package":"success", "source-archive":"success"} and
+  # Starting with 2.21, the assistant package ships independently.
+  (.checks == ({
+    native:"success", archives:"success", tracker:"success", chart:"success", docker:"success",
+    compose:"success", helm:"success", docs:"success", "source-archive":"success"
+  } + (if ($tag | ltrimstr("v") | split(".") | map(tonumber)) < [2,21,0]
+       then {"assistant-package":"success"} else {} end))) and
   .schema_version == 1 and .tag == $tag and (.source_commit | test("^[0-9a-f]{40}$")) and
   (.producer_workflow_sha | test("^[0-9a-f]{40}$")) and
   (.producer_run_id | type == "number" and . > 0 and . == floor) and
