@@ -1,8 +1,8 @@
 class Hitkeep < Formula
   desc "Privacy-friendly, self-hosted web analytics"
   homepage "https://hitkeep.com"
-  url "https://github.com/HitKeep/hitkeep/releases/download/v2.22.2/hitkeep-source-2.22.2.tar.gz"
-  sha256 "9b1791a8ff5127d2b445be091de34ee942b43dbff8137eaa13e516b1a372d2c7"
+  url "https://github.com/HitKeep/hitkeep/releases/download/v2.23.0/hitkeep-source-2.23.0.tar.gz"
+  sha256 "0ceae38071c60a65fba17561d138565150928003945fd136708c7f2236b12695"
   license "MIT"
 
   depends_on "go" => :build
